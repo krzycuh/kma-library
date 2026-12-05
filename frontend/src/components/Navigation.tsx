@@ -24,11 +24,14 @@ export function Navigation() {
   const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(`${path}/`);
 
   const linkClasses = (path: string) =>
-    `flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
+    `flex items-center gap-2 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors lg:px-2 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ${
       isActive(path)
         ? 'bg-blue-100 text-blue-700'
         : 'text-gray-700 hover:bg-gray-100 hover:text-gray-900'
     }`;
+
+  // The desktop bar shows icons only until every label fits next to the logo; the mobile menu always has labels
+  const labelClasses = 'lg:hidden xl:inline';
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -36,32 +39,32 @@ export function Navigation() {
 
   const sharedLinks = (
     <>
-      <Link to="/read" className={linkClasses('/read')} aria-label={t.nav.read}>
+      <Link to="/read" className={linkClasses('/read')} aria-label={t.nav.read} title={t.nav.read}>
         <NavIcon name="read" />
-        <span>{t.nav.read}</span>
+        <span className={labelClasses}>{t.nav.read}</span>
       </Link>
-      <Link to="/shelf" className={linkClasses('/shelf')} aria-label={t.nav.shelf}>
+      <Link to="/shelf" className={linkClasses('/shelf')} aria-label={t.nav.shelf} title={t.nav.shelf}>
         <NavIcon name="shelf" />
-        <span>{t.nav.shelf}</span>
+        <span className={labelClasses}>{t.nav.shelf}</span>
       </Link>
-      <Link to="/loans" className={linkClasses('/loans')} aria-label={t.nav.loans}>
+      <Link to="/loans" className={linkClasses('/loans')} aria-label={t.nav.loans} title={t.nav.loans}>
         <NavIcon name="loans" />
-        <span>{t.nav.loans}</span>
+        <span className={labelClasses}>{t.nav.loans}</span>
       </Link>
-      <Link to="/stats" className={linkClasses('/stats')} aria-label={t.nav.stats}>
+      <Link to="/stats" className={linkClasses('/stats')} aria-label={t.nav.stats} title={t.nav.stats}>
         <NavIcon name="stats" />
-        <span>{t.nav.stats}</span>
+        <span className={labelClasses}>{t.nav.stats}</span>
       </Link>
       {!isViewing && (
-        <Link to="/profile" className={linkClasses('/profile')} aria-label={t.nav.profile}>
+        <Link to="/profile" className={linkClasses('/profile')} aria-label={t.nav.profile} title={t.nav.profile}>
           <NavIcon name="profile" />
-          <span>{t.nav.profile}</span>
+          <span className={labelClasses}>{t.nav.profile}</span>
         </Link>
       )}
       {isAdmin && (
-        <Link to="/admin/users" className={linkClasses('/admin/users')} aria-label={t.nav.users}>
+        <Link to="/admin/users" className={linkClasses('/admin/users')} aria-label={t.nav.users} title={t.nav.users}>
           <NavIcon name="users" />
-          <span>{t.nav.users}</span>
+          <span className={labelClasses}>{t.nav.users}</span>
         </Link>
       )}
     </>
@@ -70,8 +73,8 @@ export function Navigation() {
   return (
     <nav className="sticky top-0 z-40 bg-white shadow-sm" role="navigation" aria-label={t.nav.mainNavigation}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center">
+        <div className="flex h-16 items-center justify-between gap-4">
+          <div className="flex shrink-0 items-center">
             <Link
               to="/"
               className="rounded text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
@@ -80,19 +83,19 @@ export function Navigation() {
               <span className="flex items-center gap-2">
                 <img src={logoCard} alt="" className="h-8 w-auto dark:hidden" />
                 <img src={logoCardNeon} alt="" className="hidden h-8 w-auto dark:block" />
-                <span className="flex flex-col leading-tight">
+                <span className="flex flex-col whitespace-nowrap leading-tight">
                   <span className="logo-glow text-xl font-bold tracking-tight">{t.app.name}</span>
                   <VersionInfo className="text-xs font-medium" />
                 </span>
               </span>
             </Link>
           </div>
-          <div className="hidden items-center space-x-2 md:flex">
+          <div className="hidden items-center space-x-1 lg:flex">
             {sharedLinks}
             {!isViewing && (
               <Link
                 to="/read/new"
-                className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                className="whitespace-nowrap rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                 aria-label={t.nav.addRead}
               >
                 {t.nav.addRead}
@@ -101,7 +104,7 @@ export function Navigation() {
             <ThemeSwitcher variant="compact" />
             <button
               onClick={logout}
-              className="rounded px-4 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+              className="whitespace-nowrap rounded px-3 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
               aria-label={t.nav.logout}
             >
               {t.nav.logout}
@@ -109,7 +112,7 @@ export function Navigation() {
           </div>
           <button
             type="button"
-            className="inline-flex items-center rounded-md p-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 md:hidden"
+            className="inline-flex items-center rounded-md p-2 text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 lg:hidden"
             onClick={() => setIsMenuOpen((prev) => !prev)}
             aria-controls="primary-navigation"
             aria-expanded={isMenuOpen}
@@ -130,7 +133,7 @@ export function Navigation() {
 
       <div
         id="primary-navigation"
-        className={`md:hidden ${isMenuOpen ? 'block' : 'hidden'} border-t border-gray-200 bg-white shadow-inner`}
+        className={`lg:hidden ${isMenuOpen ? 'block' : 'hidden'} border-t border-gray-200 bg-white shadow-inner`}
       >
         <div className="space-y-1 px-4 py-4">
           {sharedLinks}

@@ -48,7 +48,7 @@ export function ThemeSwitcher({ variant = 'full' }: ThemeSwitcherProps) {
         role="radiogroup"
         aria-labelledby={compact ? undefined : 'theme-switcher-label'}
         aria-label={compact ? t.theme.label : undefined}
-        className={`grid grid-cols-3 gap-1 rounded-lg border border-gray-200 bg-gray-50 p-1 ${compact ? 'w-32' : ''}`}
+        className={`grid grid-cols-3 gap-1 rounded-lg border border-gray-200 bg-gray-50 p-1 ${compact ? 'w-28' : ''}`}
       >
         {OPTIONS.map((option) => {
           const checked = preference === option;
