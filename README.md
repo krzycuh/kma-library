@@ -10,6 +10,7 @@ Aplikacja webowa (mobile-first, PWA) do prowadzenia rejestru przeczytanych ksią
 - **Biblioteczka** – egzemplarze na półce, status (na półce / pożyczona / zgubiona / oddana), pożyczenie komuś (imię i nazwisko, data, termin), zwrot, historia pożyczeń, lista dłużników z zaznaczeniem przeterminowanych.
 - **Katalog książek** – wspólny słownik tytułów (deduplikacja po ISBN lub po znormalizowanym tytule i autorze), autouzupełnianie przy dodawaniu, karta książki łącząca czytania i egzemplarze.
 - **Konta** – rejestracja (wyłączalna flagą), logowanie JWT z refresh tokenem, profil, panel admina (blokada konta, reset hasła, podgląd konta użytkownika – admin widzi aplikację tak, jak widzi ją dany użytkownik, tylko do odczytu).
+- **Powiadomienia** – zdarzenia z aplikacji (nowe konto) na ntfy; zob. [docs/NTFY_NOTIFICATIONS.md](docs/NTFY_NOTIFICATIONS.md).
 - **W planach** (fazy 6–8): ISBN + Open Library, skaner kodów kreskowych, biblioteczka rodzinna.
 
 ## Stack
