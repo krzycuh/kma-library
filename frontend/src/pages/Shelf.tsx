@@ -136,12 +136,12 @@ export function Shelf() {
             {itemsQuery.data?.items.map((item) => {
               const overdue = item.activeLoan?.overdue ?? false;
               return (
-                <li key={item.id} className="flex min-w-0 gap-3 overflow-hidden rounded-lg bg-white shadow-sm">
+                <li key={item.id} className="relative flex min-w-0 gap-3 overflow-hidden rounded-lg bg-white shadow-sm transition-shadow hover:shadow-md">
                   <BookCover title={item.book.title} coverUrl={item.book.coverUrl} size="fill" />
                   <div className="min-w-0 flex-1 py-2 pr-3">
                     <Link
                       to={`/shelf/${item.id}`}
-                      className="block truncate font-semibold text-gray-900 hover:text-blue-700"
+                      className="block truncate font-semibold text-gray-900 hover:text-blue-700 after:absolute after:inset-0"
                     >
                       {item.book.title}
                     </Link>

@@ -24,7 +24,8 @@ const selectClasses =
 
 // Edit and delete share one box: a link and a button line up, and the mobile 44px button minimum (App.css)
 // doesn't push "delete" below "edit" or stretch the card. The vertical padding is the whole gap to the row above.
-const entryActionClasses = 'inline-flex min-h-0 min-w-0 items-center py-1 font-medium';
+// Above the title link, which stretches over the whole card
+const entryActionClasses = 'relative z-10 inline-flex min-h-0 min-w-0 items-center py-1 font-medium';
 
 function excerpt(text: string | null, max = 140): string {
   if (!text) return '';
@@ -166,10 +167,10 @@ export function ReadingList() {
         <>
           <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {data.items.map((entry) => (
-              <li key={entry.id} className="flex min-w-0 gap-3 overflow-hidden rounded-lg bg-white shadow-sm">
+              <li key={entry.id} className="relative flex min-w-0 gap-3 overflow-hidden rounded-lg bg-white shadow-sm transition-shadow hover:shadow-md">
                 <BookCover title={entry.book.title} coverUrl={entry.book.coverUrl} size="fill" />
                 <div className="min-w-0 flex-1 py-2 pr-3">
-                  <Link to={`/books/${entry.book.id}`} className="block truncate font-semibold text-gray-900 hover:text-blue-700">
+                  <Link to={`/books/${entry.book.id}`} className="block truncate font-semibold text-gray-900 hover:text-blue-700 after:absolute after:inset-0">
                     {entry.book.title}
                   </Link>
                   <p className="truncate text-sm text-gray-600">{formatAuthors(entry.book.authors)}</p>

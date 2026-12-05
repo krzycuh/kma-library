@@ -55,7 +55,7 @@ export function Loans() {
   const overdueCount = items.filter((i) => i.activeLoan?.overdue).length;
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-5xl">
       <PageHeader
         title={t.loans.title}
         description={
@@ -83,7 +83,7 @@ export function Loans() {
             return (
               <li
                 key={item.id}
-                className={`flex gap-3 overflow-hidden rounded-lg bg-white shadow-sm ${overdue ? 'border-l-4 border-red-500' : ''}`}
+                className={`relative flex gap-3 overflow-hidden rounded-lg bg-white shadow-sm transition-shadow hover:shadow-md ${overdue ? 'border-l-4 border-red-500' : ''}`}
               >
                 <BookCover title={item.book.title} coverUrl={item.book.coverUrl} size="fill" />
                 <div className="min-w-0 flex-1 py-2 pr-3">
@@ -95,7 +95,7 @@ export function Loans() {
                       </span>
                     )}
                   </p>
-                  <Link to={`/shelf/${item.id}`} className="block truncate text-gray-800 hover:text-blue-700">
+                  <Link to={`/shelf/${item.id}`} className="block truncate text-gray-800 hover:text-blue-700 after:absolute after:inset-0">
                     {item.book.title}
                   </Link>
                   <p className="truncate text-sm text-gray-600">{formatAuthors(item.book.authors)}</p>
@@ -106,7 +106,7 @@ export function Loans() {
                   <button
                     type="button"
                     onClick={() => setReturning(item)}
-                    className="inline-flex min-h-0 min-w-0 items-center py-1 text-sm font-medium text-blue-600 hover:text-blue-700"
+                    className="relative z-10 inline-flex min-h-0 min-w-0 items-center py-1 text-sm font-medium text-blue-600 hover:text-blue-700"
                   >
                     {t.shelf.returnItem}
                   </button>
