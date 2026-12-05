@@ -106,7 +106,7 @@ export const Profile: React.FC = () => {
   if (!user) return null;
 
   return (
-    <div className="max-w-3xl mx-auto">
+    <div className="mx-auto max-w-5xl">
       <PageHeader title={t.profile.title} description={t.profile.subtitle} />
       <div className="bg-white shadow rounded-lg">
         <div className="px-4 py-5 sm:p-6">
@@ -131,7 +131,7 @@ export const Profile: React.FC = () => {
 
           <div className="mb-8">
             <h2 className="text-lg font-medium text-gray-900 mb-4">{t.profile.profileSection}</h2>
-            <form onSubmit={handleProfileSubmit(onProfileSubmit)} className="space-y-4">
+            <form onSubmit={handleProfileSubmit(onProfileSubmit)} className="max-w-xl space-y-4">
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700">
                   {t.profile.email}
@@ -187,7 +187,7 @@ export const Profile: React.FC = () => {
 
           <div className="border-t border-gray-200 pt-8">
             <h2 className="text-lg font-medium text-gray-900 mb-4">{t.profile.passwordSection}</h2>
-            <form onSubmit={handlePasswordSubmit(onPasswordSubmit)} className="space-y-4">
+            <form onSubmit={handlePasswordSubmit(onPasswordSubmit)} className="max-w-xl space-y-4">
               <div>
                 <label htmlFor="currentPassword" className="block text-sm font-medium text-gray-700">
                   {t.profile.currentPassword}
