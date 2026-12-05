@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import org.springframework.context.ApplicationEventPublisher
+import pl.kmazurek.library.application.notification.UserRegistered
 import pl.kmazurek.library.application.usecase.shelf.CreateDefaultLibrary
 import pl.kmazurek.library.domain.model.user.Email
 import pl.kmazurek.library.domain.model.user.HashedPassword
@@ -21,6 +23,7 @@ class RegisterUserTest {
     private lateinit var userRepository: UserRepository
     private lateinit var passwordEncoder: PasswordEncoderService
     private lateinit var createDefaultLibrary: CreateDefaultLibrary
+    private lateinit var events: ApplicationEventPublisher
     private lateinit var registerUser: RegisterUser
 
     @BeforeEach
@@ -28,7 +31,8 @@ class RegisterUserTest {
         userRepository = mockk()
         passwordEncoder = mockk()
         createDefaultLibrary = mockk(relaxed = true)
-        registerUser = RegisterUser(userRepository, passwordEncoder, createDefaultLibrary, registrationEnabled = true)
+        events = mockk(relaxed = true)
+        registerUser = RegisterUser(userRepository, passwordEncoder, createDefaultLibrary, events, registrationEnabled = true)
     }
 
     @Test
@@ -45,6 +49,7 @@ class RegisterUserTest {
         assertEquals(UserRole.USER, user.role)
         verify { userRepository.save(any()) }
         verify { createDefaultLibrary.execute(user) }
+        verify { events.publishEvent(UserRegistered("Test User", email)) }
     }
 
     @Test
@@ -59,11 +64,12 @@ class RegisterUserTest {
 
     @Test
     fun `should refuse registration when disabled`() {
-        val disabled = RegisterUser(userRepository, passwordEncoder, createDefaultLibrary, registrationEnabled = false)
+        val disabled = RegisterUser(userRepository, passwordEncoder, createDefaultLibrary, events, registrationEnabled = false)
 
         assertThrows<RegistrationDisabledException> {
             disabled.execute("new@example.com", "password123", "New User")
         }
         verify(exactly = 0) { userRepository.save(any()) }
+        verify(exactly = 0) { events.publishEvent(any<Any>()) }
     }
 }
